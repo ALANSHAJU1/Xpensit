@@ -1,0 +1,138 @@
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: #0d1117;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  color: #c9d1d9;
+  padding: 20px 16px;
+  position: fixed;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  z-index: 101;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Collapsed */
+.sidebar.collapsed {
+  width: 70px;
+  padding: 20px 12px;
+}
+
+/* Logo */
+.logo {
+  font-weight: 800;
+  font-size: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 32px;
+}
+
+.logo-text {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1.5px;
+}
+
+/* Toggle */
+.toggle-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e6edf3;
+  margin-bottom: 30px;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Nav */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+nav a {
+  padding: 12px;
+  border-radius: 10px;
+  color: #8b949e;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 500;
+}
+
+nav a svg {
+  min-width: 20px;
+  transition: color 0.2s ease;
+}
+
+nav a:hover, nav a.active {
+  background: rgba(79, 172, 254, 0.15);
+  color: white;
+  box-shadow: inset 3px 0 0 #4facfe;
+}
+
+nav a:hover svg, nav a.active svg {
+  color: #4facfe;
+}
+
+.sidebar.collapsed nav a {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+/* Logout */
+.logout-btn {
+  margin-top: auto;
+  background: rgba(230, 57, 70, 0.15);
+  border: 1px solid rgba(230, 57, 70, 0.3);
+  padding: 12px;
+  border-radius: 10px;
+  color: #ff7b72;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.logout-btn svg {
+  min-width: 20px;
+}
+
+.logout-btn:hover {
+  background: rgba(230, 57, 70, 0.3);
+  color: white;
+}
+
+.sidebar.collapsed .logout-btn {
+  justify-content: center;
+  padding: 12px 0;
+}
+.right-area {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  transition: all 0.3s ease;
+}
+
+/* 🔥 FIXED COLLAPSE */
+.right-area.collapsed {
+  margin-left: 70px;
+  width: calc(100% - 70px);
+}

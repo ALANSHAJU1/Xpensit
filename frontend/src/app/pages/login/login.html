@@ -1,0 +1,44 @@
+<div class="auth-container">
+  <div class="auth-card">
+
+    <!-- 🔥 BRAND -->
+    <h2 class="app-logo text-center">XPENSIT</h2>
+    <p class="text-center text-muted mb-4">
+      Smart expense tracking & splitting
+    </p>
+
+    <!-- INPUTS -->
+    <input 
+      [(ngModel)]="email" 
+      placeholder="Email" 
+      class="form-control mb-2"
+    >
+
+    <input 
+      [(ngModel)]="password" 
+      type="password" 
+      placeholder="Password" 
+      class="form-control mb-3"
+    >
+
+    <!-- 🔥 LOGIN BUTTON (UPDATED STYLE) -->
+    <button 
+      class="btn btn-dark w-100"
+      (click)="login()"
+    >
+      Login
+    </button>
+
+    <!-- 🔥 FORGOT PASSWORD -->
+    <p class="text-center mt-2">
+      <a routerLink="/forgot-password">Forgot Password?</a>
+    </p>
+
+    <!-- SIGNUP -->
+    <p class="mt-3 text-center">
+      Don’t have an account?
+      <a routerLink="/signup">Sign up</a>
+    </p>
+
+  </div>
+</div>

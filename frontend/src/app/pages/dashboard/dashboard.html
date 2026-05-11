@@ -1,0 +1,31 @@
+
+
+<div class="container mt-4 dashboard-container">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="title">💰 My Expenses</h2>
+    <button class="btn btn-success" routerLink="/add-expense">+ Add Expense</button>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="expenses.length === 0" class="empty-state">
+    <h4>No expenses yet</h4>
+    <p>Add some expenses to get started</p>
+  </div>
+
+  <!-- Expense Cards -->
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let e of expenses">
+      <div class="card expense-card shadow">
+        <div class="card-body">
+          <h5 class="card-title">{{ e.category }}</h5>
+          <h3 class="amount">₹{{ e.amount }}</h3>
+          <p class="date">{{ e.createdAt | date:'mediumDate' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<app-charts></app-charts>

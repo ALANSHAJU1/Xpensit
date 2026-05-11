@@ -1,0 +1,100 @@
+<div class="account-container">
+  <h1 class="page-title">Settings</h1>
+
+  <div class="settings-grid">
+    <!-- 👤 PROFILE SECTION -->
+    <section class="settings-card glass-panel">
+      <div class="card-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-icon"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <h3>Profile</h3>
+      </div>
+      
+      <div class="avatar-selection">
+        <div class="current-avatar">
+          <img *ngIf="user.avatar" [src]="user.avatar" class="avatar-img">
+          <svg *ngIf="!user.avatar" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" accept="image/*">
+        <button class="btn-outline" (click)="fileInput.click()">Change Photo</button>
+      </div>
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="user.name" class="glass-input" placeholder="Your Name">
+      </div>
+      
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" [(ngModel)]="user.email" class="glass-input" placeholder="Your Email">
+      </div>
+
+      <button class="btn btn-success mt-3" (click)="saveProfile()">Save Changes</button>
+    </section>
+
+    <!-- 🔐 SECURITY SECTION -->
+    <section class="settings-card glass-panel">
+      <div class="card-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-icon"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <h3>Security</h3>
+      </div>
+
+      <div class="security-list">
+        <div class="security-item">
+          <div class="item-info">
+            <span class="item-title">Password</span>
+            <span class="item-desc">Last changed recently</span>
+          </div>
+          <button class="btn-outline" routerLink="/change-password">Update</button>
+        </div>
+
+        <div class="security-item">
+          <div class="item-info">
+            <span class="item-title">Two-Factor Authentication</span>
+            <span class="item-desc">Add an extra layer of security</span>
+          </div>
+          <div class="toggle-switch">
+            <input type="checkbox" id="2fa">
+            <label for="2fa"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⚙️ PREFERENCES SECTION -->
+    <section class="settings-card glass-panel">
+      <div class="card-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="section-icon"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1  1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <h3>Preferences</h3>
+      </div>
+
+      <div class="form-group">
+        <label>Primary Currency</label>
+        <select [(ngModel)]="preferences.currency" class="glass-input" (change)="updatePreferences()">
+          <option value="INR">₹ Indian Rupee (INR)</option>
+          <option value="USD">$ US Dollar (USD)</option>
+          <option value="EUR">€ Euro (EUR)</option>
+          <option value="GBP">£ British Pound (GBP)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Theme</label>
+        <div class="theme-toggle">
+          <button [class.active]="preferences.theme === 'dark'" (click)="preferences.theme = 'dark'; updatePreferences()">Dark</button>
+          <button [class.active]="preferences.theme === 'light'" (click)="preferences.theme = 'light'; updatePreferences()">Light</button>
+        </div>
+      </div>
+
+      <div class="security-item mt-4">
+        <div class="item-info">
+          <span class="item-title">Email Notifications</span>
+          <span class="item-desc">Receive updates about your activity</span>
+        </div>
+        <div class="toggle-switch">
+          <input type="checkbox" id="notif" [(ngModel)]="preferences.notifications" (change)="updatePreferences()">
+          <label for="notif"></label>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

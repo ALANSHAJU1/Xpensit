@@ -1,0 +1,43 @@
+.charts-container {
+  padding-bottom: 40px;
+}
+
+/* Card */
+.chart-card {
+  padding: 20px;
+}
+
+/* Header */
+.chart-header {
+  margin-bottom: 15px;
+}
+
+.chart-header h4 {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Chart wrapper */
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 260px;
+}
+
+/* Canvas fix */
+canvas {
+  width: 100% !important;
+}
+
+/* Smooth hover effect */
+.app-card {
+  transition: all 0.3s ease;
+}
+
+.app-card:hover {
+  transform: translateY(-4px);
+}
+.chart-wrapper {
+  position: relative;
+  height: 280px;   // 🔥 FIX HEIGHT
+}

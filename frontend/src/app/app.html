@@ -1,0 +1,23 @@
+<div class="layout">
+
+  <!-- Sidebar (hidden on auth pages) -->
+  <app-sidebar 
+    *ngIf="showLayout"
+    (collapseChange)="toggleSidebar($event)">
+  </app-sidebar>
+
+  <div 
+    class="right-area"
+    [class.collapsed]="isSidebarCollapsed"
+    [class.full-width]="!showLayout">
+
+    <!-- Navbar (hidden on auth pages) -->
+    <app-navbar *ngIf="showLayout"></app-navbar>
+
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</div>

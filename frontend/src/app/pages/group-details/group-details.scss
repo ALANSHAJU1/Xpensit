@@ -1,0 +1,117 @@
+.page-title {
+  color: white;
+  font-weight: 600;
+}
+
+.app-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.section-title {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Members */
+.member-chip {
+  background: #4facfe;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* Balance */
+.balance-item {
+  display: flex;
+  justify-content: space-between;
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.amount {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.amount.positive {
+  color: #2ecc71; /* green */
+}
+
+.amount.negative {
+  color: #ff4d4f; /* red */
+}
+
+.arrow {
+  margin: 0 5px;
+}
+
+/* Itemized */
+.itemized-card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.exp-title {
+  color: #333;
+}
+
+.total {
+  font-weight: bold;
+  color: #4facfe;
+}
+
+.expense-item {
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.paid-by {
+  font-size: 13px;
+  color: #666;
+}
+.btn-danger {
+  background: linear-gradient(135deg, #921c20, #5e0a0a);
+  border: none;
+}
+
+.btn-danger:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #e0080b, #aa322a);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+.activity-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  border-left: 4px solid transparent;
+  padding-left: 10px;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-icon {
+  font-size: 20px;
+  width: 30px;
+  text-align: center;
+}
+
+.activity-content {
+  flex: 1;
+}
+
+.activity-text {
+  font-size: 14px;
+  color: #333;
+}

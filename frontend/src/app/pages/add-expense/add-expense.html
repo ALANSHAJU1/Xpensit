@@ -1,0 +1,25 @@
+<div class="container mt-5">
+  <div class="expense-card p-4 mx-auto">
+
+    <h3 class="mb-4 text-center">➕ Add Expense</h3>
+
+    <input 
+      type="number"
+      [(ngModel)]="amount"
+      class="form-control mb-3"
+      placeholder="Enter amount"
+    >
+
+    <input 
+      type="text"
+      [(ngModel)]="category"
+      class="form-control mb-4"
+      placeholder="Enter category (Food, Travel...)"
+    >
+
+    <button class="btn btn-success w-100" (click)="addExpense()">
+      Add Expense
+    </button>
+
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="container mt-4">
+
+  <div class="app-card-light">
+
+    <h2 class="section-title">👥 Your Groups</h2>
+
+    <!-- Create Group -->
+    <div class="d-flex gap-2 mb-4">
+      <input 
+        [(ngModel)]="newGroup"
+        class="form-control"
+        placeholder="Enter group name"
+      >
+      <button class="btn btn-success px-4" (click)="createGroup()">
+        Create
+      </button>
+    </div>
+
+    <!-- Empty -->
+    <div *ngIf="groups.length === 0" class="text-center text-muted">
+      No groups yet 🚀
+    </div>
+
+    <!-- Group List -->
+    <div class="row">
+      <div class="col-md-4 mb-3" *ngFor="let g of groups">
+        <div class="group-card" [routerLink]="['/groups', g.id]">
+          <h5>{{ g.name }}</h5>
+          <p>Tap to view details →</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>

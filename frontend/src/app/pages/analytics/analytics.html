@@ -1,0 +1,77 @@
+
+<div class="analytics-page">
+
+  <h1 class="page-title">
+    📊 Analytics Dashboard
+  </h1>
+
+  <!-- SUMMARY CARDS -->
+
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <h3>Total Expenses</h3>
+      <p>₹{{ totalExpense }}</p>
+    </div>
+
+    <div class="summary-card">
+      <h3>Predicted Next Spend</h3>
+      <p>₹{{ predictedExpense }}</p>
+    </div>
+
+    <div class="summary-card">
+      <h3>Highest Category</h3>
+      <p>{{ highestCategory }}</p>
+    </div>
+
+  </div>
+
+  <!-- MONTHLY CHART -->
+
+  <div class="chart-card">
+
+    <h2>📈 Monthly Spending</h2>
+
+    <canvas baseChart [data]="lineChartData" [options]="chartOptions" [type]="'line'">
+    </canvas>
+
+  </div>
+
+  <!-- CATEGORY CHART -->
+
+  <div class="chart-card">
+
+    <h2>🍩 Category Breakdown</h2>
+
+    <div class="doughnut-wrapper">
+
+      <canvas baseChart [data]="doughnutChartData" [options]="doughnutOptions" [type]="'doughnut'">
+      </canvas>
+
+    </div>
+
+  </div>
+
+  <!-- AI PREDICTIONS -->
+
+  <div class="prediction-section">
+
+    <h2>🤖 AI Spending Predictions</h2>
+
+    <div class="prediction-grid">
+
+      <div class="prediction-card" *ngFor="let item of predictionCards">
+
+        <h3>{{ item.category }}</h3>
+
+        <p>
+          ₹{{ item.amount }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

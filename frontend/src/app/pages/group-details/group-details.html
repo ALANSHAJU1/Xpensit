@@ -1,0 +1,164 @@
+<div class="container mt-4">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="page-title text-white">👥 Group Overview</h2>
+
+  <div class="d-flex gap-2">
+    
+    <button class="btn btn-success"
+      [routerLink]="['/groups', groupId, 'add-expense']">
+      ➕ Add Expense
+    </button>
+
+    <button class="btn btn-danger"
+      (click)="confirmDelete()">
+      🗑 Delete
+    </button>
+
+  </div>
+</div>
+
+  <!-- ADD MEMBER -->
+  <div class="app-card-light mb-4">
+    <h4 class="section-title">➕ Add Member</h4>
+
+    <div class="d-flex gap-2">
+      <input [(ngModel)]="newMemberEmail" placeholder="Enter email" class="form-control">
+
+      <button class="btn btn-primary" (click)="addMember()">
+        Add
+      </button>
+    </div>
+  </div>
+
+  <!-- MEMBERS -->
+  <div class="app-card-light mb-4">
+    <h4 class="section-title">👤 Members</h4>
+
+    <div class="d-flex flex-wrap gap-2">
+      <span *ngFor="let m of members" class="member-chip">
+        {{ m.email }}
+      </span>
+    </div>
+  </div>
+
+  <!-- BALANCES -->
+  <div class="app-card-light mb-4">
+    <h4 class="section-title">💰 Balances</h4>
+
+    <div *ngIf="balances.length === 0" class="text-success">
+      All settled 🎉
+    </div>
+
+    <div *ngFor="let b of balances" class="balance-item d-flex justify-content-between align-items-center">
+
+      <div>
+        <strong>{{ b.from }}</strong> owes
+        <strong>{{ b.to }}</strong> ₹{{ b.amount }}
+      </div>
+
+      <button class="btn btn-sm btn-success" (click)="settle(b.fromUserId, b.toUserId, b.amount)">
+        Settle
+      </button>
+
+    </div>
+  </div>
+
+  <!-- GROUP EXPENSES -->
+  <div class="app-card-light mb-4">
+    <h4 class="section-title">💸 Expenses</h4>
+
+    <div *ngIf="expenses.length === 0" class="text-muted">
+      No expenses yet
+    </div>
+
+    <div *ngFor="let e of expenses" class="expense-item">
+
+      <div class="d-flex justify-content-between">
+        <strong>{{ e.description }}</strong>
+
+        <span class="amount" [ngClass]="{
+        'positive': e.paidBy === currentUserName,
+        'negative': e.paidBy !== currentUserName
+      }">
+          ₹{{ e.amount }}
+        </span>
+      </div>
+
+      <div class="paid-by">
+        Paid by <strong>{{ e.paidBy }}</strong>
+      </div>
+
+      <small class="text-muted">
+        {{ e.createdAt | date:'medium' }}
+      </small>
+
+    </div>
+  </div>
+
+  <!-- ITEMIZED -->
+  <div class="app-card-light">
+    <h4 class="section-title">📦 Itemized Expenses</h4>
+
+    <div *ngIf="itemized.length === 0" class="text-muted">
+      No itemized expenses yet
+    </div>
+
+    <div *ngFor="let exp of itemized" class="itemized-card mb-3">
+
+      <h5 class="exp-title">{{ exp.description }}</h5>
+      <p class="total">Total: ₹{{ exp.total }}</p>
+
+      <ul>
+        <li *ngFor="let item of exp.items">
+          <strong>{{ item.name }}</strong> - ₹{{ item.price }}
+          <br>
+          <small>👥 {{ item.participants.join(', ') }}</small>
+        </li>
+      </ul>
+
+    </div>
+    </div>
+<div class="app-card-light mt-4">
+  <h4 class="section-title">🕒 Activity Timeline</h4>
+
+  <div *ngIf="activities.length === 0" class="text-muted">
+    No activity yet
+  </div>
+
+  <div *ngFor="let a of activities" class="activity-item">
+
+    <div class="activity-icon">
+      <span *ngIf="a.type === 'expense'">💸</span>
+      <span *ngIf="a.type === 'settlement'">🤝</span>
+    </div>
+
+    <div class="activity-content">
+      <div class="activity-text">
+
+        <!-- Expense -->
+        <span *ngIf="a.type === 'expense'">
+          <strong>{{ a.paidBy }}</strong>
+          paid ₹{{ a.amount }}
+          for <strong>{{ a.description }}</strong>
+        </span>
+
+        <!-- Settlement -->
+        <span *ngIf="a.type === 'settlement'">
+          <strong>{{ a.from }}</strong>
+          settled ₹{{ a.amount }}
+          to <strong>{{ a.to }}</strong>
+        </span>
+
+      </div>
+
+      <small class="text-muted">
+        {{ a.date | date:'medium' }}
+      </small>
+    </div>
+
+  </div>
+</div>
+  </div>
+

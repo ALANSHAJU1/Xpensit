@@ -1,0 +1,64 @@
+<div class="chat-page">
+
+    <!-- Header -->
+    <div class="chat-header">
+        <div>
+            <h1>🤖 XPENSIT AI Assistant</h1>
+            <p>Your intelligent finance companion</p>
+        </div>
+
+        <button class="clear-btn" (click)="clearChat()">
+            🗑 Clear Chat
+        </button>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-container" #chatContainer>
+
+        <div *ngFor="let msg of messages" class="message-wrapper" [ngClass]="msg.sender">
+
+            <!-- AI Icon -->
+            <div *ngIf="msg.sender === 'bot'" class="bot-icon">
+                🤖
+            </div>
+
+            <div class="message-bubble" [ngClass]="msg.sender">
+
+                <div class="message-text">
+                    {{ msg.text }}
+                </div>
+
+                <div class="message-time">
+                    {{ msg.time }}
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input-section">
+
+        <input type="text" [(ngModel)]="userMessage" placeholder="Ask about your expenses..."
+            (keyup.enter)="sendMessage()" />
+
+        <button
+  (click)="loading ? stopGeneration() : sendMessage()"
+  class="send-btn"
+>
+
+  <!-- NORMAL -->
+  <span *ngIf="!loading">
+    ✈ Send
+  </span>
+
+  <!-- THINKING -->
+  <span *ngIf="loading" class="stop-icon">
+  </span>
+
+</button>
+
+    </div>
+
+</div>

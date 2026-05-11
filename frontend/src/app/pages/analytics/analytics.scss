@@ -1,0 +1,61 @@
+.analytics-page {
+  padding: 2rem;
+  color: white;
+}
+
+.page-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.summary-card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.summary-card p {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.chart-card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.prediction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.prediction-card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.prediction-card p {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.doughnut-wrapper {
+  position: relative;
+  height: 380px;
+  width: 100%;
+}
+
+.chart-card canvas {
+  max-height: 420px;
+}

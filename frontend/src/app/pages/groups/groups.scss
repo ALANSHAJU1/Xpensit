@@ -1,0 +1,33 @@
+/* Card container */
+.app-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Title */
+.section-title {
+  color: #333;  // 👈 dark text inside white card
+}
+
+/* Input text */
+input {
+  color: #333;
+}
+
+/* Group cards */
+.group-card {
+  background: white;
+  color: #333;  // 👈 FIX
+  border-radius: 12px;
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.group-card:hover {
+  transform: translateY(-5px);
+  background: #4facfe;
+  color: white;
+}

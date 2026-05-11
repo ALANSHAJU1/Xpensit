@@ -1,0 +1,294 @@
+/* =========================
+   🌌 GLOBAL BACKGROUND
+========================= */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #1e1e2f, #3a0ca3);
+  background-attachment: fixed;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #ffffff;
+}
+
+
+.app-logo {
+  font-weight: 700;
+  font-size: 22px;
+  color: #22159c;
+  justify-content: center;
+  display: flex;
+  
+}
+/* =========================
+   📦 CONTAINER
+========================= */
+.container {
+  padding-bottom: 50px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* =========================
+   💎 LIGHT CARD (MAIN UI)
+========================= */
+.app-card-light {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px;
+  color: #333;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: 0.25s;
+}
+
+.app-card-light:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* =========================
+   🌙 DARK GLASS CARD (CHARTS)
+========================= */
+.app-card-dark {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 20px;
+  color: #ffffff;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+
+.app-card-dark:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+
+/* =========================
+   🧾 TITLES
+========================= */
+.section-title {
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.page-title {
+  font-weight: 700;
+  font-size: 22px;
+}
+
+/* =========================
+   👥 MEMBER CHIP
+========================= */
+.member-chip {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* =========================
+   💰 BALANCE ITEM
+========================= */
+.balance-item {
+  background: #f8f9fa;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-top: 10px;
+  transition: 0.2s;
+}
+
+.balance-item:hover {
+  background: #eef1f5;
+}
+
+/* =========================
+   💸 EXPENSE ITEM
+========================= */
+.expense-item {
+  background: #f9fafc;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 12px;
+  border-left: 4px solid #4facfe;
+}
+
+.amount {
+  color: #e63946;
+  font-weight: 600;
+}
+
+.paid-by {
+  font-size: 13px;
+  color: #666;
+}
+
+/* =========================
+   📦 ITEMIZED
+========================= */
+.itemized-card {
+  background: #f9fafc;
+  padding: 12px;
+  border-radius: 10px;
+  border-left: 4px solid #f6d365;
+}
+
+.exp-title {
+  font-weight: 600;
+}
+
+.total {
+  color: #4facfe;
+  font-weight: 500;
+}
+
+/* =========================
+   🔘 BUTTONS
+========================= */
+button {
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Primary button upgrade */
+.btn-primary {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  border: none;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #b69964, #757413);
+  border: none;
+}
+
+/* =========================
+   🔐 AUTH CARD
+========================= */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.auth-card {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  width: 350px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.auth-card input {
+  border-radius: 8px;
+}
+
+/* =========================
+   🖼️ CHART FIX
+========================= */
+canvas {
+  width: 100% !important;
+}
+
+/* =========================
+   ✨ ANIMATION
+========================= */
+.container {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =========================
+   📱 MOBILE RESPONSIVE
+========================= */
+
+/* Stack layout on small screens */
+@media (max-width: 768px) {
+
+  .container {
+    padding: 10px;
+  }
+
+  .d-flex {
+    flex-direction: column !important;
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .balance-item {
+    flex-direction: column;
+    align-items: flex-start !important;
+    border-left: 4px solid #43e97b;
+  }
+
+  .expense-item {
+    font-size: 14px;
+  }
+
+  .member-chip {
+    font-size: 12px;
+  }
+}
+/* =========================
+   🧱 MAIN LAYOUT
+========================= */
+.layout {
+  display: flex;
+}
+
+/* Right side (navbar + content) */
+.right-area {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.right-area.collapsed {
+  margin-left: 70px;
+  width: calc(100% - 70px);
+}
+
+.right-area.full-width {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Content */
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Center content */
+.main-content {
+  max-width: 1200px;
+  margin: auto;
+  width: 100%;
+}
+
+.dashboard-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
